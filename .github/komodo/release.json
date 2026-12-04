@@ -1,0 +1,12 @@
+{
+  "stack": "xiaomi-note",
+  "components": [
+    {
+      "service": "xiaomi-note-blog",
+      "key": "KOMODO_BLOG_IMAGE",
+      "repository": "moyuuuuuuuuuuu/xiaomi-note-blog",
+      "image": "ghcr.io/moyuuuuuuuuuuu/komodo-xiaomi-note",
+      "context": "."
+    }
+  ]
+}
