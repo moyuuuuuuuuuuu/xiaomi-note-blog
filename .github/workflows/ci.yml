@@ -1,0 +1,24 @@
+name: Component checks
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.15.0'
+      - name: Check component and release client
+        run: |
+          set -euo pipefail
+          node --check .github/komodo/component.mjs
+          node --check .github/komodo/autocicd.mjs
+          npm install -g pnpm@10.30.3
+          pnpm install --frozen-lockfile
+          pnpm test
